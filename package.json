@@ -1,0 +1,20 @@
+{
+  "name": "codingcamp-30november26-estuputrihandayani",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/estuph/CodingCamp-30November26-estuputrihandayani.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/estuph/CodingCamp-30November26-estuputrihandayani/issues"
+  },
+  "homepage": "https://github.com/estuph/CodingCamp-30November26-estuputrihandayani#readme"
+}

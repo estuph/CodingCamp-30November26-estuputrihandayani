@@ -1,0 +1,320 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Scaffold project files and wire HTML structure": [
+      {
+        "executionId": "af92145a-e5fd-4899-9b24-84669d133af7",
+        "chatSessionId": "sess_8598d5b1-d1c4-42c7-96d8-6dbc86518f09",
+        "timestamp": 1796311520576
+      },
+      {
+        "executionId": "af92145a-e5fd-4899-9b24-84669d133af7",
+        "chatSessionId": "sess_8598d5b1-d1c4-42c7-96d8-6dbc86518f09",
+        "timestamp": 1796311558449
+      },
+      {
+        "executionId": "eb3559af-d699-4ab5-8321-434625aad5f9",
+        "chatSessionId": "sess_41054e8b-f3b8-49ce-82b0-9ff4f7051508",
+        "timestamp": 1796314228700
+      },
+      {
+        "executionId": "eb3559af-d699-4ab5-8321-434625aad5f9",
+        "chatSessionId": "sess_41054e8b-f3b8-49ce-82b0-9ff4f7051508",
+        "timestamp": 1796314256365
+      }
+    ],
+    "2.1 Write `Storage.get(key, fallback)` — calls `localStorage.getItem`, wraps `JSON.parse` in try/catch, returns `fallback` on missing key or parse error": [
+      {
+        "executionId": "a154d942-21f6-47c6-b660-fd9161a29259",
+        "chatSessionId": "sess_e3c66273-909c-4859-b644-c7b22127178c",
+        "timestamp": 1796311613594
+      },
+      {
+        "executionId": "a154d942-21f6-47c6-b660-fd9161a29259",
+        "chatSessionId": "sess_e3c66273-909c-4859-b644-c7b22127178c",
+        "timestamp": 1796311646275
+      }
+    ],
+    "2. Implement the `Storage` utility": [
+      {
+        "executionId": "a154d942-21f6-47c6-b660-fd9161a29259",
+        "chatSessionId": "sess_e3c66273-909c-4859-b644-c7b22127178c",
+        "timestamp": 1796311646982
+      },
+      {
+        "executionId": "96d419aa-1b86-4218-b4d9-0f68d75fb5e1",
+        "chatSessionId": "sess_cfe6ce09-dbc5-47d1-a4c6-da55976a9720",
+        "timestamp": 1796314359273
+      }
+    ],
+    "3. Implement `GreetingWidget`": [
+      {
+        "executionId": "14f64146-d766-4661-b53a-35d1a8c7072d",
+        "chatSessionId": "sess_396f0fd0-35fc-4cfa-8984-bfa92d6f109f",
+        "timestamp": 1796311753789
+      },
+      {
+        "executionId": "7175a1b3-df0f-410f-a60f-87b2e3711ed3",
+        "chatSessionId": "sess_7552188f-2b29-4fdc-a5c2-7c4ea44106ec",
+        "timestamp": 1796312133157
+      },
+      {
+        "executionId": "c468842d-6987-4bf1-ba2a-d9666f207848",
+        "chatSessionId": "sess_42d6a7e1-9935-434e-bd7b-05c27f5e002c",
+        "timestamp": 1796314841864
+      }
+    ],
+    "3.6 Implement `saveName(name)` / `loadName()` using `Storage` with key `tld_username`, and `render()` updating the time, date, and greeting DOM elements": [
+      {
+        "executionId": "ba3d17ea-6d65-4f24-91fd-f873421086fa",
+        "chatSessionId": "sess_d0a87138-9d8d-4202-8525-c6f82f988cc6",
+        "timestamp": 1796312050257
+      },
+      {
+        "executionId": "ba3d17ea-6d65-4f24-91fd-f873421086fa",
+        "chatSessionId": "sess_d0a87138-9d8d-4202-8525-c6f82f988cc6",
+        "timestamp": 1796312074461
+      }
+    ],
+    "3.8 Implement `init()`: query DOM elements, call `loadName()`, call `render()`, attach name-save button listener, start `setInterval(render, 60_000)`": [
+      {
+        "executionId": "a9984ad8-1848-44ac-9f10-21ecb6510753",
+        "chatSessionId": "sess_2234dac9-7ce7-43de-aa27-47a4222f94f2",
+        "timestamp": 1796312209052
+      },
+      {
+        "executionId": "a9984ad8-1848-44ac-9f10-21ecb6510753",
+        "chatSessionId": "sess_2234dac9-7ce7-43de-aa27-47a4222f94f2",
+        "timestamp": 1796312248086
+      }
+    ],
+    "4. Implement `TimerWidget`": [
+      {
+        "executionId": "79307a57-d2ae-4c28-89e1-4f5d9dbbd7f1",
+        "chatSessionId": "sess_58a9b31b-7100-41a9-b207-f4af64e4da35",
+        "timestamp": 1796312273628
+      },
+      {
+        "executionId": "9bce7dc7-623e-419b-9418-5b2ba399fe3c",
+        "chatSessionId": "sess_1498b349-6dd7-4b99-9121-39658b8b6d0a",
+        "timestamp": 1796315025479
+      }
+    ],
+    "2.1 Write `Storage.get(key, fallback)`: call `localStorage.getItem`, wrap `JSON.parse` in `try/catch`, return `fallback` on missing key or any parse error": [
+      {
+        "executionId": "00197a66-f6a7-4af7-9ba3-611680375cc0",
+        "chatSessionId": "sess_be431d68-4d6b-49bd-9d5a-79b9f2da53ec",
+        "timestamp": 1796314286382
+      },
+      {
+        "executionId": "00197a66-f6a7-4af7-9ba3-611680375cc0",
+        "chatSessionId": "sess_be431d68-4d6b-49bd-9d5a-79b9f2da53ec",
+        "timestamp": 1796314308768
+      }
+    ],
+    "2.2 Write `Storage.set(key, value)`: call `JSON.stringify` then `localStorage.setItem`, wrap entirely in `try/catch` to silently absorb quota-exceeded errors": [
+      {
+        "executionId": "96d419aa-1b86-4218-b4d9-0f68d75fb5e1",
+        "chatSessionId": "sess_cfe6ce09-dbc5-47d1-a4c6-da55976a9720",
+        "timestamp": 1796314337218
+      },
+      {
+        "executionId": "96d419aa-1b86-4218-b4d9-0f68d75fb5e1",
+        "chatSessionId": "sess_cfe6ce09-dbc5-47d1-a4c6-da55976a9720",
+        "timestamp": 1796314358863
+      }
+    ],
+    "3.1 Implement the four pure helper functions: `formatTime(date)` returning zero-padded `\"HH:MM\"`; `formatDate(date)` returning `\"Weekday, D Month YYYY\"`; `getGreeting(hour)` mapping hour ranges to `\"Good morning\"` (5–11), `\"Good afternoon\"` (12–17), `\"Good evening\"` (18–20), `\"Good night\"` (21–4); `buildGreetingText(greeting, name)` appending the name when non-empty (e.g. `\"Good morning, Estu!\"`)": [
+      {
+        "executionId": "d0a5ccb7-34ca-4a10-bbd6-9d7daf8922be",
+        "chatSessionId": "sess_a2458a91-049a-4f6a-be37-ffbf29b95f12",
+        "timestamp": 1796314675984
+      },
+      {
+        "executionId": "d0a5ccb7-34ca-4a10-bbd6-9d7daf8922be",
+        "chatSessionId": "sess_a2458a91-049a-4f6a-be37-ffbf29b95f12",
+        "timestamp": 1796314734974
+      }
+    ],
+    "3.2 Implement `saveName(name)` and `loadName()` using `Storage` with key `tld_username`; implement `render()` to update the time, date, and greeting DOM elements with current values from the helper functions and the stored name": [
+      {
+        "executionId": "e2b755ba-8e0e-4849-b3e0-7e74ca03ccb8",
+        "chatSessionId": "sess_134171c0-5bab-4d31-a59b-defda71833c9",
+        "timestamp": 1796314761622
+      },
+      {
+        "executionId": "e2b755ba-8e0e-4849-b3e0-7e74ca03ccb8",
+        "chatSessionId": "sess_134171c0-5bab-4d31-a59b-defda71833c9",
+        "timestamp": 1796314792606
+      }
+    ],
+    "3.3 Implement `init()`: query all required DOM elements, call `loadName()`, call `render()`, attach the name-save button click listener (call `saveName` then `render`), start `setInterval(render, 60_000)` so the display updates every minute": [
+      {
+        "executionId": "c468842d-6987-4bf1-ba2a-d9666f207848",
+        "chatSessionId": "sess_42d6a7e1-9935-434e-bd7b-05c27f5e002c",
+        "timestamp": 1796314814955
+      },
+      {
+        "executionId": "c468842d-6987-4bf1-ba2a-d9666f207848",
+        "chatSessionId": "sess_42d6a7e1-9935-434e-bd7b-05c27f5e002c",
+        "timestamp": 1796314841515
+      }
+    ],
+    "4.1 Implement `formatDisplay(seconds)` returning zero-padded `\"MM:SS\"`; initialise the widget state object `{ remaining: 1500, running: false }` (the timer does not persist to localStorage)": [
+      {
+        "executionId": "d8f78c38-8a37-4856-a6a4-406fdd2bc410",
+        "chatSessionId": "sess_0f4a4812-33c2-41a1-8357-0f48b7552c67",
+        "timestamp": 1796314890520
+      },
+      {
+        "executionId": "d8f78c38-8a37-4856-a6a4-406fdd2bc410",
+        "chatSessionId": "sess_0f4a4812-33c2-41a1-8357-0f48b7552c67",
+        "timestamp": 1796314920781
+      }
+    ],
+    "4.2 Implement `tick()` decrementing `remaining` via `Math.max(0, remaining - 1)` and calling `onComplete()` when `remaining` reaches 0; implement `onComplete()` calling `stop()`, rendering `\"00:00\"`, then firing `alert()` and playing an audio cue; implement `start()` as a no-op when `running === true`, otherwise setting `running = true` and starting a 1-second interval calling `tick`; implement `stop()` clearing the interval and setting `running = false`; implement `reset()` calling `stop()` and setting `remaining = 1500` then calling `render()`": [
+      {
+        "executionId": "2eb75ef0-2f52-4896-ba8e-5c0016f0eb24",
+        "chatSessionId": "sess_85adc486-1f7a-4993-a8e9-adf69bc385fd",
+        "timestamp": 1796314942460
+      },
+      {
+        "executionId": "2eb75ef0-2f52-4896-ba8e-5c0016f0eb24",
+        "chatSessionId": "sess_85adc486-1f7a-4993-a8e9-adf69bc385fd",
+        "timestamp": 1796314982796
+      }
+    ],
+    "4.3 Implement `render()` updating the display element with `formatDisplay(remaining)`; implement `init()` querying DOM elements, calling `render()`, and attaching click listeners for Start, Stop, and Reset buttons": [
+      {
+        "executionId": "9bce7dc7-623e-419b-9418-5b2ba399fe3c",
+        "chatSessionId": "sess_1498b349-6dd7-4b99-9121-39658b8b6d0a",
+        "timestamp": 1796314999194
+      },
+      {
+        "executionId": "9bce7dc7-623e-419b-9418-5b2ba399fe3c",
+        "chatSessionId": "sess_1498b349-6dd7-4b99-9121-39658b8b6d0a",
+        "timestamp": 1796315025097
+      }
+    ],
+    "5. Implement `TodoWidget`": [
+      {
+        "executionId": "dad00680-fe0e-4f2a-93a6-d4a451ebc417",
+        "chatSessionId": "sess_72511df3-e9e6-476f-a99e-5c28432f6647",
+        "timestamp": 1796315052601
+      },
+      {
+        "executionId": "dad00680-fe0e-4f2a-93a6-d4a451ebc417",
+        "chatSessionId": "sess_72511df3-e9e6-476f-a99e-5c28432f6647",
+        "timestamp": 1796315115267
+      }
+    ],
+    "5.1 Implement `isDuplicate(title, tasks)` with case-insensitive comparison; implement `addTask(title)`: trim the title, reject with `null` if empty after trimming or if `isDuplicate` returns true, otherwise create a task object `{ id, title, completed: false, createdAt }` using `crypto.randomUUID()` with `Date.now().toString() + Math.random().toString(36).slice(2)` as fallback, append to the in-memory array, persist, and call `render()`": [
+      {
+        "executionId": "5797eaaf-8ae3-471a-aac8-13ac63a5d0bd",
+        "chatSessionId": "sess_e2624e78-6011-425d-9507-1a3b3571e6f8",
+        "timestamp": 1796315147590
+      },
+      {
+        "executionId": "5797eaaf-8ae3-471a-aac8-13ac63a5d0bd",
+        "chatSessionId": "sess_e2624e78-6011-425d-9507-1a3b3571e6f8",
+        "timestamp": 1796315171692
+      }
+    ],
+    "5.2 Implement `editTask(id, newTitle)`: trim the new title, reject with `false` if empty after trimming, find the matching task by `id`, update its `title`, persist, call `render()`, and display an inline validation message in the edit field on rejection": [
+      {
+        "executionId": "822e6195-f877-429f-8cb3-77e3ac9675e3",
+        "chatSessionId": "sess_87ebeedf-8fb8-461b-b20f-83a4dee74662",
+        "timestamp": 1796315185998
+      },
+      {
+        "executionId": "822e6195-f877-429f-8cb3-77e3ac9675e3",
+        "chatSessionId": "sess_87ebeedf-8fb8-461b-b20f-83a4dee74662",
+        "timestamp": 1796315239308
+      }
+    ],
+    "5.3 Implement `toggleComplete(id)` flipping the `completed` boolean on the matching task then persisting and re-rendering; implement `deleteTask(id)` removing the matching task then persisting and re-rendering; implement `sortTasks(tasks)` returning a copy with incomplete tasks first and completed tasks last (stable sort preserving original order within each group); implement `saveTasks(tasks)` writing to `localStorage` under key `tld_tasks` via `Storage.set`; implement `loadTasks()` reading from `localStorage` via `Storage.get` and returning `[]` on absent or malformed data": [
+      {
+        "executionId": "b579e950-492b-4191-9f8d-d1e5df78af63",
+        "chatSessionId": "sess_fe3cc24d-7c92-4e05-bae6-0c170a498c20",
+        "timestamp": 1796315284400
+      },
+      {
+        "executionId": "b579e950-492b-4191-9f8d-d1e5df78af63",
+        "chatSessionId": "sess_fe3cc24d-7c92-4e05-bae6-0c170a498c20",
+        "timestamp": 1796315310925
+      }
+    ],
+    "5.4 Implement `render()` rebuilding the full task list DOM (checkboxes, inline edit fields with save/cancel controls, delete icons, inline validation message areas, sort control); implement `init()` calling `loadTasks()`, calling `render()`, and attaching the add-task form submit listener and the sort control change listener": [
+      {
+        "executionId": "c428ad94-862d-4a4b-9a27-8ee8b13f2b6a",
+        "chatSessionId": "sess_4bb93f04-d40d-4256-b537-382034618fb2",
+        "timestamp": 1796315330692
+      },
+      {
+        "executionId": "c428ad94-862d-4a4b-9a27-8ee8b13f2b6a",
+        "chatSessionId": "sess_4bb93f04-d40d-4256-b537-382034618fb2",
+        "timestamp": 1796315364012
+      }
+    ],
+    "6. Checkpoint — verify Greeting, Timer, and Todo widgets manually": [
+      {
+        "executionId": "bb95adc5-3f8f-4763-8be0-14871f0a9a75",
+        "chatSessionId": "sess_8dd19a35-0182-48e2-a882-04947cbcae55",
+        "timestamp": 1796315455060
+      },
+      {
+        "executionId": "bb95adc5-3f8f-4763-8be0-14871f0a9a75",
+        "chatSessionId": "sess_8dd19a35-0182-48e2-a882-04947cbcae55",
+        "timestamp": 1796315530193
+      }
+    ],
+    "7. Implement `QuickLinksWidget`": [
+      {
+        "executionId": "ae5c2f14-a939-4787-9f38-8d753bfaff99",
+        "chatSessionId": "sess_2936513f-178c-477d-a0b1-be8e84241284",
+        "timestamp": 1796315592882
+      },
+      {
+        "executionId": "ae5c2f14-a939-4787-9f38-8d753bfaff99",
+        "chatSessionId": "sess_2936513f-178c-477d-a0b1-be8e84241284",
+        "timestamp": 1796315652901
+      }
+    ],
+    "7.1 Implement `normalizeUrl(url)`: prepend `\"https://\"` when the URL does not already start with `\"http://\"` or `\"https://\"`; implement `addLink(label, url)`: trim both fields, reject with `null` if either is empty after trimming, call `normalizeUrl`, create `{ id, label, url }`, append to the in-memory array, persist, call `render()`": [
+      {
+        "executionId": "556eb187-7a79-4b2a-818c-f66536f22e08",
+        "chatSessionId": "sess_c8d4de6e-3eaf-4c1f-95e5-0dd15a72130c",
+        "timestamp": 1796315669908
+      },
+      {
+        "executionId": "556eb187-7a79-4b2a-818c-f66536f22e08",
+        "chatSessionId": "sess_c8d4de6e-3eaf-4c1f-95e5-0dd15a72130c",
+        "timestamp": 1796315693028
+      }
+    ],
+    "7.2 Implement `deleteLink(id)` removing the matching link then persisting and re-rendering; implement `saveLinks(links)` writing to `localStorage` under key `tld_links` via `Storage.set`; implement `loadLinks()` reading from `localStorage` via `Storage.get` and returning `[]` on absent or malformed data": [
+      {
+        "executionId": "f04c147d-1765-401f-aec8-52f21f50e513",
+        "chatSessionId": "sess_ce894242-5d5a-43b1-bd19-d5a741d83fb7",
+        "timestamp": 1796315709289
+      },
+      {
+        "executionId": "f04c147d-1765-401f-aec8-52f21f50e513",
+        "chatSessionId": "sess_ce894242-5d5a-43b1-bd19-d5a741d83fb7",
+        "timestamp": 1796315734932
+      }
+    ],
+    "7.3 Implement `render()` rebuilding the links panel DOM as clickable buttons (`window.open(url, '_blank')`) each with a delete control, plus inline validation message area for the add form; implement `init()` calling `loadLinks()`, calling `render()`, and attaching the add-link form submit listener": [
+      {
+        "executionId": "f7f74738-e487-4759-82b9-f0f43a729686",
+        "chatSessionId": "sess_4fc93922-7c79-47e5-8e19-186058a06972",
+        "timestamp": 1796315804438
+      },
+      {
+        "executionId": "f7f74738-e487-4759-82b9-f0f43a729686",
+        "chatSessionId": "sess_4fc93922-7c79-47e5-8e19-186058a06972",
+        "timestamp": 1796315841201
+      }
+    ]
+  }
+}
