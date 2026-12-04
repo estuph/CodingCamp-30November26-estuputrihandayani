@@ -315,6 +315,78 @@
         "chatSessionId": "sess_4fc93922-7c79-47e5-8e19-186058a06972",
         "timestamp": 1796315841201
       }
+    ],
+    "8. Write CSS layout and visual design": [
+      {
+        "executionId": "eb0f6355-43f6-4849-a5e7-2b0fa2bd86be",
+        "chatSessionId": "sess_c1f1d659-1c66-4add-adef-92988653ea91",
+        "timestamp": 1796357694220
+      },
+      {
+        "executionId": "eb0f6355-43f6-4849-a5e7-2b0fa2bd86be",
+        "chatSessionId": "sess_c1f1d659-1c66-4add-adef-92988653ea91",
+        "timestamp": 1796357944931
+      }
+    ],
+    "8.1 Implement the CSS Grid layout: `display: grid; grid-template-columns: 1fr 1fr;` with the `<header>` spanning both columns via `grid-column: 1 / -1`; place the Focus Timer and Quick Links widgets in the left column and the To-Do List widget in the right column so that Quick Links sits directly below the Focus Timer; add a responsive breakpoint at 640 px that collapses all widgets to `grid-template-columns: 1fr` so they stack vertically on mobile": [
+      {
+        "executionId": "6737a824-8337-41e4-91cf-2375809562ed",
+        "chatSessionId": "sess_3e1f5cfa-b53e-4987-b3fa-2ea8bd8c93c2",
+        "timestamp": 1796357995944
+      },
+      {
+        "executionId": "6737a824-8337-41e4-91cf-2375809562ed",
+        "chatSessionId": "sess_3e1f5cfa-b53e-4987-b3fa-2ea8bd8c93c2",
+        "timestamp": 1796358069071
+      }
+    ],
+    "8.2 Set a system font stack with minimum `14px` body size; choose a colour scheme that meets WCAG AA 4.5:1 contrast ratio for normal text; add visible `:focus-visible` outlines on all interactive elements": [
+      {
+        "executionId": "3dace40d-618b-47de-b37d-29f3c2f6fffa",
+        "chatSessionId": "sess_23da1964-9d6e-455a-8287-b1f592854df9",
+        "timestamp": 1796358080042
+      },
+      {
+        "executionId": "3dace40d-618b-47de-b37d-29f3c2f6fffa",
+        "chatSessionId": "sess_23da1964-9d6e-455a-8287-b1f592854df9",
+        "timestamp": 1796358126383
+      }
+    ],
+    "8.3 Style widget cards with `border-radius`, `box-shadow`, and `padding`; style all interactive controls (buttons, inputs, checkboxes, sort control, edit/delete icons) for visual clarity and hierarchy; apply strikethrough styling to completed tasks; style inline validation messages distinctively so they stand out from surrounding content": [
+      {
+        "executionId": "6f4578bf-66e6-433a-9930-cf13494f76b3",
+        "chatSessionId": "sess_aba4a794-e0d4-4646-b9f6-3e66908b4591",
+        "timestamp": 1796358195321
+      },
+      {
+        "executionId": "6f4578bf-66e6-433a-9930-cf13494f76b3",
+        "chatSessionId": "sess_aba4a794-e0d4-4646-b9f6-3e66908b4591",
+        "timestamp": 1796358243455
+      }
+    ],
+    "9. Wire `DOMContentLoaded` entry point and cross-browser verification": [
+      {
+        "executionId": "1662000e-7c94-4fcf-8360-2390aca9a56d",
+        "chatSessionId": "sess_6992d8b0-9fb9-495f-a7c4-18e81da83c7f",
+        "timestamp": 1796358260321
+      },
+      {
+        "executionId": "1662000e-7c94-4fcf-8360-2390aca9a56d",
+        "chatSessionId": "sess_6992d8b0-9fb9-495f-a7c4-18e81da83c7f",
+        "timestamp": 1796358287720
+      }
+    ],
+    "10. Final checkpoint — complete integration verification": [
+      {
+        "executionId": "7df8ddf6-60f3-4636-a7d5-cc9b767f3ae2",
+        "chatSessionId": "sess_30325a94-ecce-456c-88d6-a5b7c8ea3174",
+        "timestamp": 1796358927459
+      },
+      {
+        "executionId": "7df8ddf6-60f3-4636-a7d5-cc9b767f3ae2",
+        "chatSessionId": "sess_30325a94-ecce-456c-88d6-a5b7c8ea3174",
+        "timestamp": 1796359116174
+      }
     ]
   }
 }

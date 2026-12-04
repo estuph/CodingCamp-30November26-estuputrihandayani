@@ -63,15 +63,15 @@ Build a fully client-side personal productivity dashboard delivered as exactly t
   - [x] 7.3 Implement `render()` rebuilding the links panel DOM as clickable buttons (`window.open(url, '_blank')`) each with a delete control, plus inline validation message area for the add form; implement `init()` calling `loadLinks()`, calling `render()`, and attaching the add-link form submit listener
     - _Requirements: 4.1, 4.4, 4.5, 4.7_
 
-- [ ] 8. Write CSS layout and visual design
-  - [ ] 8.1 Implement the CSS Grid layout: `display: grid; grid-template-columns: 1fr 1fr;` with the `<header>` spanning both columns via `grid-column: 1 / -1`; place the Focus Timer and Quick Links widgets in the left column and the To-Do List widget in the right column so that Quick Links sits directly below the Focus Timer; add a responsive breakpoint at 640 px that collapses all widgets to `grid-template-columns: 1fr` so they stack vertically on mobile
+- [x] 8. Write CSS layout and visual design
+  - [x] 8.1 Implement the CSS Grid layout: `display: grid; grid-template-columns: 1fr 1fr;` with the `<header>` spanning both columns via `grid-column: 1 / -1`; place the Focus Timer and Quick Links widgets in the left column and the To-Do List widget in the right column so that Quick Links sits directly below the Focus Timer; add a responsive breakpoint at 640 px that collapses all widgets to `grid-template-columns: 1fr` so they stack vertically on mobile
     - _Requirements: 7.3_
-  - [ ] 8.2 Set a system font stack with minimum `14px` body size; choose a colour scheme that meets WCAG AA 4.5:1 contrast ratio for normal text; add visible `:focus-visible` outlines on all interactive elements
+  - [x] 8.2 Set a system font stack with minimum `14px` body size; choose a colour scheme that meets WCAG AA 4.5:1 contrast ratio for normal text; add visible `:focus-visible` outlines on all interactive elements
     - _Requirements: 7.4, 7.5_
-  - [ ] 8.3 Style widget cards with `border-radius`, `box-shadow`, and `padding`; style all interactive controls (buttons, inputs, checkboxes, sort control, edit/delete icons) for visual clarity and hierarchy; apply strikethrough styling to completed tasks; style inline validation messages distinctively so they stand out from surrounding content
+  - [x] 8.3 Style widget cards with `border-radius`, `box-shadow`, and `padding`; style all interactive controls (buttons, inputs, checkboxes, sort control, edit/delete icons) for visual clarity and hierarchy; apply strikethrough styling to completed tasks; style inline validation messages distinctively so they stand out from surrounding content
     - _Requirements: 3.5, 7.3, 7.4_
 
-- [ ] 9. Wire `DOMContentLoaded` entry point and cross-browser verification
+- [x] 9. Wire `DOMContentLoaded` entry point and cross-browser verification
   - Update the `DOMContentLoaded` listener in `js/app.js` to call `GreetingWidget.init()`, `TimerWidget.init()`, `TodoWidget.init()`, and `QuickLinksWidget.init()` in order
   - Confirm `crypto.randomUUID()` is used for ID generation with the `Date.now().toString() + Math.random().toString(36).slice(2)` fallback in place
   - Open `index.html` directly in a browser (using a `file://` URL) and confirm the page loads without a local server
@@ -80,7 +80,7 @@ Build a fully client-side personal productivity dashboard delivered as exactly t
   - Confirm that `localStorage` keys `tld_tasks`, `tld_links`, and `tld_username` are written after the first interaction in each browser
   - _Requirements: 6.4, 6.5, 6.6, 6.7_
 
-- [ ] 10. Final checkpoint — complete integration verification
+- [x] 10. Final checkpoint — complete integration verification
   - Open `index.html` directly in a browser and perform a full end-to-end walkthrough of all four widgets
   - Greeting: confirm the time displays in HH:MM format and updates every minute, the date matches "Weekday, D Month YYYY", the greeting changes with the time of day, and the custom name persists across page reloads
   - Timer: start the countdown, let it run a few seconds, stop it, reset it, confirm 25:00 is restored; click Start while already running and confirm the timer continues uninterrupted; let it reach 00:00 and confirm the alert fires

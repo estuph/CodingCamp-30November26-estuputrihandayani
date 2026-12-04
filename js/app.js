@@ -1,4 +1,4 @@
-// Todo Life Dashboard — app.js
+// Todo Life Dashboard � app.js
 
 // ---------------------------------------------------------------------------
 // Storage utility
@@ -30,28 +30,29 @@ const GreetingWidget = {
   _timeEl: null,
   _dateEl: null,
   _messageEl: null,
+  _subtextEl: null,
   _nameInput: null,
   _saveBtn: null,
 
   // In-memory state
   _name: '',
 
-  // --- 3.1: Pure helper functions ---
+  // --- Pure helper functions ---
 
   /**
-   * Returns the current time as "HH:MM" (zero-padded).
+   * Returns the current time as "HH:MM:SS" (zero-padded). FIX #6: Added seconds.
    * @param {Date} date
    * @returns {string}
    */
   formatTime(date) {
     const hh = String(date.getHours()).padStart(2, '0');
     const mm = String(date.getMinutes()).padStart(2, '0');
-    return `${hh}:${mm}`;
+    const ss = String(date.getSeconds()).padStart(2, '0');
+    return `${hh}:${mm}:${ss}`;
   },
 
   /**
    * Returns the current date as "Weekday, D Month YYYY"
-   * e.g. "Wednesday, 3 December 2026".
    * @param {Date} date
    * @returns {string}
    */
@@ -69,11 +70,7 @@ const GreetingWidget = {
   },
 
   /**
-   * Maps an hour (0–23) to a time-of-day greeting string.
-   * 5–11  → "Good morning"
-   * 12–17 → "Good afternoon"
-   * 18–20 → "Good evening"
-   * 21–23, 0–4 → "Good night"
+   * Maps an hour (0-23) to a greeting string.
    * @param {number} hour
    * @returns {string}
    */
@@ -85,8 +82,20 @@ const GreetingWidget = {
   },
 
   /**
+   * Maps an hour (0-23) to a motivational message.
+   * @param {number} hour
+   * @returns {string}
+   */
+  getMotivationalMessage(hour) {
+    if (hour >= 5 && hour <= 10) return 'A fresh start, a new opportunity.';
+    if (hour >= 11 && hour <= 14) return 'Keep going, you\'re making progress.';
+    if (hour >= 15 && hour <= 17) return 'Stay focused and finish strong.';
+    if (hour >= 18 && hour <= 23) return 'Take a moment to celebrate your progress.';
+    return 'Rest well and recharge for tomorrow.';
+  },
+
+  /**
    * Builds the full greeting text, appending the name when non-empty.
-   * e.g. buildGreetingText("Good morning", "Estu") → "Good morning, Estu!"
    * @param {string} greeting
    * @param {string} name
    * @returns {string}
@@ -96,27 +105,16 @@ const GreetingWidget = {
     return trimmed.length > 0 ? `${greeting}, ${trimmed}!` : greeting;
   },
 
-  // --- 3.6: saveName / loadName / render ---
+  // --- saveName / loadName / render ---
 
-  /**
-   * Persists the user's name to localStorage.
-   * @param {string} name
-   */
   saveName(name) {
     Storage.set('tld_username', name);
   },
 
-  /**
-   * Reads the user's name from localStorage; returns "" if absent.
-   * @returns {string}
-   */
   loadName() {
     return Storage.get('tld_username', '');
   },
 
-  /**
-   * Re-reads the current time and updates the time, date, and greeting DOM elements.
-   */
   render() {
     const now = new Date();
     if (this._timeEl) this._timeEl.textContent = this.formatTime(now);
@@ -125,18 +123,19 @@ const GreetingWidget = {
       const greeting = this.getGreeting(now.getHours());
       this._messageEl.textContent = this.buildGreetingText(greeting, this._name);
     }
+    if (this._subtextEl) {
+      const motivationalMsg = this.getMotivationalMessage(now.getHours());
+      this._subtextEl.textContent = motivationalMsg;
+    }
   },
 
-  // --- 3.8: init ---
+  // --- init ---
 
-  /**
-   * Queries DOM, loads persisted name, renders initial state, attaches listeners,
-   * and starts the per-minute update interval.
-   */
   init() {
     this._timeEl    = document.getElementById('greeting-time');
     this._dateEl    = document.getElementById('greeting-date');
     this._messageEl = document.getElementById('greeting-message');
+    this._subtextEl = document.getElementById('greeting-subtext');
     this._nameInput = document.getElementById('name-input');
     this._saveBtn   = document.getElementById('save-name-btn');
 
@@ -149,7 +148,7 @@ const GreetingWidget = {
     // Show initial time/date/greeting
     this.render();
 
-    // Save-name button listener
+    // FIX #5: Save name on button click
     if (this._saveBtn) {
       this._saveBtn.addEventListener('click', () => {
         const newName = this._nameInput ? this._nameInput.value.trim() : '';
@@ -159,8 +158,21 @@ const GreetingWidget = {
       });
     }
 
-    // Update every minute so the displayed time stays current
-    setInterval(() => this.render(), 60_000);
+    // FIX #5: Also save name when Enter is pressed in the input field
+    if (this._nameInput) {
+      this._nameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const newName = this._nameInput.value.trim();
+          this._name = newName;
+          this.saveName(newName);
+          this.render();
+        }
+      });
+    }
+
+    // FIX #6: Update every second so seconds visibly change in real time
+    setInterval(() => this.render(), 1000);
   },
 };
 
@@ -174,17 +186,16 @@ const TimerWidget = {
   _stopBtn: null,
   _resetBtn: null,
 
-  // Countdown state
-  _state: { remaining: 1500, running: false },
+  // Countdown state � _completed tracks whether the session just finished
+  _state: { remaining: 1500, running: false, completed: false },
 
   // setInterval handle
   _intervalId: null,
 
-  // --- 4.1: formatDisplay ---
+  // --- formatDisplay ---
 
   /**
    * Converts a total-seconds value to "MM:SS" with zero-padding.
-   * e.g. formatDisplay(90) → "01:30", formatDisplay(1500) → "25:00"
    * @param {number} seconds
    * @returns {string}
    */
@@ -194,38 +205,84 @@ const TimerWidget = {
     return `${mm}:${ss}`;
   },
 
-  // --- 4.2: State machine methods ---
+  // --- FIX #2: updateButtonStates ---
 
   /**
-   * Starts the countdown. No-op if already running (Requirement 2.7).
+   * Updates disabled state and CSS class of each timer button based on current state.
+   *
+   * Idle    (25:00, not running): Start=enabled/primary, Stop=disabled, Reset=disabled
+   * Running                     : Start=disabled, Stop=enabled/primary, Reset=enabled/secondary
+   * Paused  (>0, not running)   : Start=enabled/primary, Stop=disabled, Reset=enabled/secondary
+   * Completed (0:00, not running): Start=disabled, Stop=disabled, Reset=enabled/secondary
+   */
+  updateButtonStates() {
+    if (!this._startBtn || !this._stopBtn || !this._resetBtn) return;
+
+    const { remaining, running, completed } = this._state;
+    const isIdle      = remaining === 1500 && !running && !completed;
+    const isRunning   = running;
+    const isCompleted = completed || (remaining === 0 && !running);
+    const isPaused    = !running && !isIdle && !isCompleted;
+
+    // --- Start ---
+    this._startBtn.disabled = isRunning || isCompleted;
+    this._startBtn.classList.remove('timer-btn-primary', 'timer-btn-secondary', 'timer-btn-disabled');
+    if (!isRunning && !isCompleted) {
+      this._startBtn.classList.add('timer-btn-primary');
+    }
+
+    // --- Stop ---
+    this._stopBtn.disabled = !isRunning;
+    this._stopBtn.classList.remove('timer-btn-primary', 'timer-btn-secondary', 'timer-btn-disabled');
+    if (isRunning) {
+      this._stopBtn.classList.add('timer-btn-primary');
+    }
+
+    // --- Reset ---
+    this._resetBtn.disabled = isIdle;
+    this._resetBtn.classList.remove('timer-btn-primary', 'timer-btn-secondary', 'timer-btn-disabled');
+    if (!isIdle) {
+      this._resetBtn.classList.add('timer-btn-secondary');
+    }
+  },
+
+  // --- State machine methods ---
+
+  /**
+   * Starts the countdown. No-op if already running or completed.
    */
   start() {
     if (this._state.running) return;
+    if (this._state.remaining <= 0) return; // FIX #2: prevent start at 00:00
     this._state.running = true;
+    this._state.completed = false;
     this._intervalId = setInterval(() => this.tick(), 1000);
+    this.updateButtonStates();
   },
 
   /**
-   * Pauses the countdown, retaining the remaining time (Requirement 2.4).
+   * Pauses the countdown, retaining the remaining time.
    */
   stop() {
     clearInterval(this._intervalId);
     this._intervalId = null;
     this._state.running = false;
+    this.updateButtonStates();
   },
 
   /**
-   * Stops any running countdown and restores the display to 25:00 (Requirement 2.5).
+   * Stops any running countdown and restores the display to 25:00.
    */
   reset() {
     this.stop();
     this._state.remaining = 1500;
+    this._state.completed = false;
     this.render();
+    this.updateButtonStates();
   },
 
   /**
-   * Called every second while running. Decrements remaining, renders,
-   * and triggers onComplete when the countdown reaches zero.
+   * Called every second while running.
    */
   tick() {
     this._state.remaining = Math.max(0, this._state.remaining - 1);
@@ -236,12 +293,12 @@ const TimerWidget = {
   },
 
   /**
-   * Fires when the countdown reaches 00:00 (Requirement 2.6).
-   * Stops the interval first so the alert cannot block a running tick.
+   * Fires when the countdown reaches 00:00.
    */
   onComplete() {
     this.stop();
-    this.render(); // ensure display shows 00:00
+    this._state.completed = true;
+    this.render();
     // Attempt an audible cue via the Web Audio API; fail silently if unavailable
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -256,25 +313,20 @@ const TimerWidget = {
       oscillator.start(ctx.currentTime);
       oscillator.stop(ctx.currentTime + 1);
     } catch (e) {
-      // Audio unavailable — fail silently
+      // Audio unavailable � fail silently
     }
     alert('Focus session complete!');
+    this.updateButtonStates();
   },
 
-  // --- 4.5: render and init ---
+  // --- render and init ---
 
-  /**
-   * Updates the timer display element with the current remaining time.
-   */
   render() {
     if (this._displayEl) {
       this._displayEl.textContent = this.formatDisplay(this._state.remaining);
     }
   },
 
-  /**
-   * Queries DOM elements, attaches button listeners, and renders the initial state.
-   */
   init() {
     this._displayEl = document.getElementById('timer-display');
     this._startBtn  = document.getElementById('timer-start-btn');
@@ -286,6 +338,7 @@ const TimerWidget = {
     if (this._resetBtn) this._resetBtn.addEventListener('click', () => this.reset());
 
     this.render();
+    this.updateButtonStates(); // FIX #2: set initial button states
   },
 };
 
@@ -305,14 +358,9 @@ const TodoWidget = {
   _sortMode: 'default', // 'default' | 'status'
 
   // ---------------------------------------------------------------------------
-  // 5.1 — ID generation, isDuplicate, addTask
+  // ID generation, isDuplicate, addTask
   // ---------------------------------------------------------------------------
 
-  /**
-   * Generates a unique ID using crypto.randomUUID() when available,
-   * falling back to a timestamp+random string.
-   * @returns {string}
-   */
   _generateId() {
     if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
       return crypto.randomUUID();
@@ -320,24 +368,11 @@ const TodoWidget = {
     return Date.now().toString() + Math.random().toString(36).slice(2);
   },
 
-  /**
-   * Returns true when any existing task's title matches the given title
-   * under case-insensitive comparison.
-   * @param {string} title
-   * @param {Array} tasks
-   * @returns {boolean}
-   */
   isDuplicate(title, tasks) {
     const lower = title.toLowerCase();
     return tasks.some(t => t.title.toLowerCase() === lower);
   },
 
-  /**
-   * Validates and adds a new task.
-   * Returns the new task object on success, or null on rejection.
-   * @param {string} title
-   * @returns {Object|null}
-   */
   addTask(title) {
     const trimmed = title.trim();
     if (trimmed.length === 0) return null;
@@ -356,22 +391,12 @@ const TodoWidget = {
   },
 
   // ---------------------------------------------------------------------------
-  // 5.2 — editTask
+  // editTask
   // ---------------------------------------------------------------------------
 
-  /**
-   * Updates a task's title by id.
-   * Returns true on success, false when the new title is empty or task not found.
-   * On rejection, finds the inline validation message element via
-   * [data-edit-id="<id>"] and sets its textContent before returning false.
-   * @param {string} id
-   * @param {string} newTitle
-   * @returns {boolean}
-   */
   editTask(id, newTitle) {
     const trimmed = newTitle.trim();
     if (trimmed.length === 0) {
-      // Surface the validation message in the edit field for this task
       const errorEl = document.querySelector(`[data-edit-id="${id}"]`);
       if (errorEl) {
         errorEl.textContent = 'Task title cannot be empty.';
@@ -390,13 +415,9 @@ const TodoWidget = {
   },
 
   // ---------------------------------------------------------------------------
-  // 5.3 — toggleComplete, deleteTask, sortTasks, saveTasks, loadTasks
+  // toggleComplete, deleteTask, sortTasks, saveTasks, loadTasks
   // ---------------------------------------------------------------------------
 
-  /**
-   * Flips the completed flag on the task with the given id.
-   * @param {string} id
-   */
   toggleComplete(id) {
     const task = this._tasks.find(t => t.id === id);
     if (!task) return;
@@ -405,54 +426,31 @@ const TodoWidget = {
     this.render();
   },
 
-  /**
-   * Removes the task with the given id from the in-memory array.
-   * @param {string} id
-   */
   deleteTask(id) {
     this._tasks = this._tasks.filter(t => t.id !== id);
     this.saveTasks(this._tasks);
     this.render();
   },
 
-  /**
-   * Returns a sorted copy of tasks: incomplete tasks first, completed last.
-   * Preserves original relative order within each group (stable sort).
-   * @param {Array} tasks
-   * @returns {Array}
-   */
   sortTasks(tasks) {
     const incomplete = tasks.filter(t => !t.completed);
     const completed  = tasks.filter(t =>  t.completed);
     return [...incomplete, ...completed];
   },
 
-  /**
-   * Persists the task array to localStorage under key "tld_tasks".
-   * @param {Array} tasks
-   */
   saveTasks(tasks) {
     Storage.set('tld_tasks', tasks);
   },
 
-  /**
-   * Reads the task array from localStorage.
-   * Returns [] when the key is absent or the stored value is not an array.
-   * @returns {Array}
-   */
   loadTasks() {
     const data = Storage.get('tld_tasks', []);
     return Array.isArray(data) ? data : [];
   },
 
   // ---------------------------------------------------------------------------
-  // 5.4 — render, init
+  // render, init
   // ---------------------------------------------------------------------------
 
-  /**
-   * Rebuilds the full task-list DOM from current in-memory state.
-   * When sortMode is 'status', passes tasks through sortTasks first.
-   */
   render() {
     if (!this._listEl) return;
 
@@ -483,18 +481,22 @@ const TodoWidget = {
       titleSpan.className = 'todo-title';
       titleSpan.textContent = task.title;
 
+      // FIX #4: Add title attribute for accessibility
       const editBtn = document.createElement('button');
       editBtn.type = 'button';
       editBtn.className = 'todo-edit-btn';
-      editBtn.setAttribute('aria-label', `Edit "${task.title}"`);
-      editBtn.textContent = '✏️';
+      editBtn.setAttribute('aria-label', `Edit task: ${task.title}`);
+      editBtn.setAttribute('title', `Edit task: ${task.title}`);
+      editBtn.textContent = '\u270F\uFE0F';
       editBtn.addEventListener('click', () => this._openEditMode(li, task));
 
+      // FIX #4: Add title attribute and visible red delete icon
       const deleteBtn = document.createElement('button');
       deleteBtn.type = 'button';
       deleteBtn.className = 'todo-delete-btn';
-      deleteBtn.setAttribute('aria-label', `Delete "${task.title}"`);
-      deleteBtn.textContent = '🗑';
+      deleteBtn.setAttribute('aria-label', `Delete task: ${task.title}`);
+      deleteBtn.setAttribute('title', `Delete task: ${task.title}`);
+      deleteBtn.textContent = '\u2715'; // ? � clearly visible, turns red on hover
       deleteBtn.addEventListener('click', () => this.deleteTask(task.id));
 
       viewDiv.appendChild(checkbox);
@@ -502,7 +504,7 @@ const TodoWidget = {
       viewDiv.appendChild(editBtn);
       viewDiv.appendChild(deleteBtn);
 
-      // --- Edit mode (hidden by default) ---
+      // --- FIX #1: Edit mode hidden by default ---
       const editDiv = document.createElement('div');
       editDiv.className = 'todo-edit-form';
       editDiv.hidden = true;
@@ -530,9 +532,9 @@ const TodoWidget = {
       editError.hidden = true;
 
       saveBtn.addEventListener('click', () => {
+        // On success editTask calls render() which replaces the DOM.
+        // On failure it surfaces the error message via [data-edit-id].
         this.editTask(task.id, editInput.value);
-        // On success, render() already replaced the DOM so no further action needed.
-        // On failure, editTask sets the message directly via [data-edit-id].
       });
 
       cancelBtn.addEventListener('click', () => {
@@ -558,13 +560,13 @@ const TodoWidget = {
    * @param {Object} task
    */
   _openEditMode(li, task) {
-    const viewDiv = li.querySelector('.todo-view');
-    const editDiv = li.querySelector('.todo-edit-form');
+    const viewDiv   = li.querySelector('.todo-view');
+    const editDiv   = li.querySelector('.todo-edit-form');
     const editInput = li.querySelector('.todo-edit-input');
     const editError = li.querySelector('.validation-message');
 
-    if (viewDiv) viewDiv.hidden = true;
-    if (editDiv) editDiv.hidden = false;
+    if (viewDiv)   viewDiv.hidden   = true;
+    if (editDiv)   editDiv.hidden   = false;
     if (editInput) {
       editInput.value = task.title;
       editInput.focus();
@@ -572,15 +574,11 @@ const TodoWidget = {
     if (editError) editError.hidden = true;
   },
 
-  /**
-   * Queries DOM elements, loads persisted tasks, renders initial state,
-   * and attaches the add-task form and sort control listeners.
-   */
   init() {
-    this._form      = document.getElementById('todo-add-form');
-    this._input     = document.getElementById('todo-input');
-    this._addError  = document.getElementById('todo-add-error');
-    this._listEl    = document.getElementById('todo-list');
+    this._form       = document.getElementById('todo-add-form');
+    this._input      = document.getElementById('todo-input');
+    this._addError   = document.getElementById('todo-add-error');
+    this._listEl     = document.getElementById('todo-list');
     this._sortSelect = document.getElementById('todo-sort');
 
     // Load persisted tasks
@@ -597,7 +595,6 @@ const TodoWidget = {
         const result = this.addTask(title);
 
         if (result === null) {
-          // Determine specific error message
           const trimmed = title.trim();
           let message = 'Please enter a task title.';
           if (trimmed.length > 0 && this.isDuplicate(trimmed, this._tasks)) {
@@ -608,8 +605,7 @@ const TodoWidget = {
             this._addError.hidden = false;
           }
         } else {
-          // Clear input and error on success
-          if (this._input) this._input.value = '';
+          if (this._input)    this._input.value = '';
           if (this._addError) {
             this._addError.textContent = '';
             this._addError.hidden = true;
@@ -643,12 +639,11 @@ const QuickLinksWidget = {
   _links: [],
 
   // ---------------------------------------------------------------------------
-  // 7.1 — normalizeUrl, addLink
+  // normalizeUrl, addLink
   // ---------------------------------------------------------------------------
 
   /**
-   * Prepends "https://" to a URL that lacks a protocol prefix.
-   * Returns the URL unchanged if it already starts with "http://" or "https://".
+   * FIX #3: Prepends "https://" to a URL that lacks a protocol prefix.
    * @param {string} url
    * @returns {string}
    */
@@ -659,16 +654,9 @@ const QuickLinksWidget = {
     return 'https://' + url;
   },
 
-  /**
-   * Validates, normalises, and adds a new link.
-   * Returns the new link object on success, or null when either field is blank.
-   * @param {string} label
-   * @param {string} url
-   * @returns {Object|null}
-   */
   addLink(label, url) {
     const trimmedLabel = label.trim();
-    const trimmedUrl = url.trim();
+    const trimmedUrl   = url.trim();
     if (trimmedLabel.length === 0 || trimmedUrl.length === 0) return null;
 
     const normalised = this.normalizeUrl(trimmedUrl);
@@ -684,49 +672,45 @@ const QuickLinksWidget = {
   },
 
   // ---------------------------------------------------------------------------
-  // 7.2 — deleteLink, saveLinks, loadLinks
+  // deleteLink, saveLinks, loadLinks
   // ---------------------------------------------------------------------------
 
-  /**
-   * Removes the link with the given id, persists the change, and re-renders.
-   * @param {string} id
-   */
   deleteLink(id) {
     this._links = this._links.filter(l => l.id !== id);
     this.saveLinks(this._links);
     this.render();
   },
 
-  /**
-   * Persists the links array to localStorage under key "tld_links".
-   * @param {Array} links
-   */
   saveLinks(links) {
     Storage.set('tld_links', links);
   },
 
-  /**
-   * Reads the links array from localStorage.
-   * Returns [] when the key is absent or the stored value cannot be parsed —
-   * Storage.get already handles that via its fallback parameter.
-   * @returns {Array}
-   */
   loadLinks() {
     return Storage.get('tld_links', []);
   },
 
   // ---------------------------------------------------------------------------
-  // 7.3 — render, init
+  // render, init
   // ---------------------------------------------------------------------------
 
   /**
-   * Rebuilds the links panel DOM entirely from the in-memory links array.
-   * Also clears the inline validation message area.
+   * Rebuilds the links panel DOM from in-memory state.
+   * FIX #3: Shows empty state message when there are no links.
+   * FIX #3: Opens links securely with noopener,noreferrer.
    */
   render() {
     if (!this._listEl) return;
 
     this._listEl.innerHTML = '';
+
+    // FIX #3: Empty state
+    if (this._links.length === 0) {
+      const emptyMsg = document.createElement('p');
+      emptyMsg.className = 'quicklinks-empty';
+      emptyMsg.textContent = 'No links yet. Add your favorite websites above.';
+      this._listEl.appendChild(emptyMsg);
+      return;
+    }
 
     this._links.forEach(link => {
       const item = document.createElement('div');
@@ -738,13 +722,14 @@ const QuickLinksWidget = {
       linkBtn.className = 'quicklinks-link-btn';
       linkBtn.textContent = link.label;
       linkBtn.setAttribute('aria-label', `Open ${link.label}`);
-      linkBtn.addEventListener('click', () => window.open(link.url, '_blank'));
+      // FIX #3: Secure new-tab opening
+      linkBtn.addEventListener('click', () => window.open(link.url, '_blank', 'noopener,noreferrer'));
 
       const deleteBtn = document.createElement('button');
       deleteBtn.type = 'button';
       deleteBtn.className = 'quicklinks-delete-btn';
       deleteBtn.setAttribute('aria-label', `Delete link "${link.label}"`);
-      deleteBtn.textContent = '×';
+      deleteBtn.textContent = '\u00D7';
       deleteBtn.addEventListener('click', () => this.deleteLink(link.id));
 
       item.appendChild(linkBtn);
@@ -753,10 +738,6 @@ const QuickLinksWidget = {
     });
   },
 
-  /**
-   * Queries DOM elements, loads persisted links, renders the initial state,
-   * and attaches the add-link form submit listener.
-   */
   init() {
     this._form       = document.getElementById('quicklinks-add-form');
     this._labelInput = document.getElementById('link-label-input');
