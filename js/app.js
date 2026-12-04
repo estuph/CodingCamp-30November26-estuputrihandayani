@@ -584,6 +584,11 @@ const TodoWidget = {
     // Load persisted tasks
     this._tasks = this.loadTasks();
 
+    // Restore persisted sort preference
+    const savedSort = Storage.get('tld_sort_mode', 'default');
+    this._sortMode = (savedSort === 'status') ? 'status' : 'default';
+    if (this._sortSelect) this._sortSelect.value = this._sortMode;
+
     // Render initial list
     this.render();
 
@@ -618,6 +623,7 @@ const TodoWidget = {
     if (this._sortSelect) {
       this._sortSelect.addEventListener('change', () => {
         this._sortMode = this._sortSelect.value;
+        Storage.set('tld_sort_mode', this._sortMode);
         this.render();
       });
     }
